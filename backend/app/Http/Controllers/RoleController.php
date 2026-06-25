@@ -7,10 +7,21 @@ use App\Models\Roles;
 
 class RoleController extends Controller
 {
-    public function index()
+    public function index(Request $req)
     {
+        $role = Roles::query();
+        if($req->has('search') && $req->input('search') !== null){
+            $role->where('name', 'like', '%'.$req->input('search').'%');
+            //  $role->where('name', '=', $req->input('search'));
+        }
+        if ($req->filled('status')) {
+        $role->where('Status', $req->status);
+      }
+        $list = $role->get();
         return response()->json([
-            "list" => Roles::all()
+            // "list" => Roles::all(),
+            "list" => $list,
+            // "query" => $req->input('search')
         ]);
     }
 
@@ -20,7 +31,7 @@ class RoleController extends Controller
             "name" => "required|string",
             "code" => "required|string",
             "Status" => "required|boolean",
-            "description" => "nullable|string",
+            "description" => "required|string",
             "test" => "required|string"
         ]);
 

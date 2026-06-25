@@ -8,6 +8,7 @@ import MainlayoutLogin from "./assets/Page/layout/MainLayoutLogin";
 import Login from "./assets/Page/Register/login";
 import Role from "./assets/Page/Role/Role"
 import ProductPage from "./assets/Page/Product/ProductPage";
+import  Category from "./assets/Page/Product/Category";
 
 function App() {
   return (
@@ -19,13 +20,15 @@ function App() {
         <Route path="about" element={<About />} />
         <Route path="/register" element={<Register/>} />
         <Route path="/Role" element={<Role/>} />
+        <Route path="/Category" element={<Category/>} />
         <Route path="/ProductPage" element={<ProductPage/>} />
-
         
+        {/* <Route path="register" element={<Register />} />
+        <Route path="login" element={<Login />} /> */}
       </Route>
 
       {/* Auth Layout */}
-      <Route path="/" element={<MainlayoutLogin />}>
+      <Route path="/" element={<Login />}>
         <Route path="register" element={<Register />} />
         <Route path="login" element={<Login />} />
 
